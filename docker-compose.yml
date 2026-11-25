@@ -1,0 +1,43 @@
+services:
+  mysql-service:
+    image: localhost:5000/mysql:latest
+    container_name: travelo-database
+    volumes:
+      - mysqlvol:/var/lib/mysql      # named volume, même choix qu'à la question 1
+    env_file:
+      - ./mysql.env
+    networks:
+      - mydevoirnet
+    restart: unless-stopped
+
+  backend:
+    image: localhost:5000/travelo-backend:1.0.3   # à adapter à ton tag
+    container_name: backend-container
+    ports:
+      - "8081:8080"   
+    env_file:
+      - ./travelo_backend/backend.env
+    depends_on:
+      - mysql-service
+    networks:
+      - mydevoirnet
+    restart: unless-stopped
+
+  frontend:
+    image: localhost:5000/travelo-frontend:1.0.3
+    container_name: frontend-container
+    ports:
+      - 3000:3000                 # localhost:3000 → port 80 de nginx
+    depends_on:
+      - backend
+    networks:
+      - mydevoirnet
+    restart: unless-stopped
+
+networks:
+  mydevoirnet:
+    external: true
+
+volumes:
+  mysqlvol:
+    external: true

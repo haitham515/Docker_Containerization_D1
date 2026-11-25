@@ -7,6 +7,8 @@ import Seats from "../components/Seats";
 import Ticket from "../components/Ticket";
 import TraveloFooter from "../components/TraveloFooter.jsx";
 
+const API_URL = process.env.REACT_APP_API_URL;
+
 const Flights = () => {
   const location = useLocation();
   const [showSeats, setShowSeats] = useState(false);
@@ -34,7 +36,7 @@ const Flights = () => {
     const fetchSeatData = async (flightId) => {
       try {
         const response = await fetch(
-          `http://backend.exam.local/api/seats/${flightId}`
+          `${API_URL}/api/seats/${flightId}`
         );
         if (response.ok) {
           const data = await response.json();
@@ -68,7 +70,7 @@ const Flights = () => {
   const handleReserveButtonClick = async () => {
     try {
       const response = await fetch(
-        "http://backend.exam.local/api/reservations/reserve",
+        `${API_URL}/api/reservations/reserve`,
         {
           method: "POST",
           headers: {

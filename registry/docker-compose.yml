@@ -1,0 +1,34 @@
+services:
+  registry:
+    image: registry:2
+    container_name: registry
+    ports:
+      - "5000:5000"                     # API du registre : localhost:5000
+    volumes:
+      - registry-data:/var/lib/registry
+    networks:
+      - mydevoirnet
+    restart: unless-stopped
+
+  registry-ui:
+    image: joxit/docker-registry-ui:latest
+    container_name: registry-ui
+    ports:
+      - "8082:80"
+    environment:
+      - SINGLE_REGISTRY=true
+      - REGISTRY_TITLE=Registre prive Travelo
+      - NGINX_PROXY_PASS_URL=http://registry:5000   # l'interface joue le rôle de proxy (évite le CORS)
+    depends_on:                                     # registry est le nom du service sur le réseau, et 5000 son port interne
+      - registry
+    networks:
+      - mydevoirnet
+    restart: unless-stopped
+
+networks:
+  mydevoirnet:
+    external: true                      # réseau créé à la question 1
+
+volumes:
+  registry-data:
+

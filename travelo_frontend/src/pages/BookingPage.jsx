@@ -13,6 +13,8 @@ import PassengerINFO from "../components/PassengerINFO.jsx";
 import TraveloFooter from "../components/TraveloFooter.jsx";
 import Navbar from "../components/Navbar";
 
+const API_URL = process.env.REACT_APP_API_URL;
+
 const BookingPage = () => {
   const navigate = useNavigate();
   const location = useLocation();
@@ -89,7 +91,7 @@ const BookingPage = () => {
       }).toString();
 
       const response = await fetch(
-        `http://backend.exam.local/api/flights/search?${queryParams}`,
+        `${API_URL}/api/flights/search?${queryParams}`,
         {
           method: "GET",
           headers: {
