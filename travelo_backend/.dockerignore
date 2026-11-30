@@ -1,0 +1,10 @@
+# Résultats de build locaux
+target
+
+# Secrets
+*.env
+
+# Éditeurs
+.vscode
+.idea
+*.iml

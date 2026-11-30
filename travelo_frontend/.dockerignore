@@ -1,0 +1,12 @@
+# Dépendances et résultats de build locaux
+node_modules
+build
+coverage
+
+# Variables d'environnement locales et journaux
+.env*
+npm-debug.log*
+
+# Éditeurs
+.vscode
+.idea
