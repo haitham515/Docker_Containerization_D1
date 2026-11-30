@@ -23,7 +23,7 @@ services:
         window: 120s
 
   backend:
-    image: haiach/devoir:backend-1.0.
+    image: haiach/devoir:backend-1.0.4
     env_file:
       - ../travelo_backend/backend.env
     ports:
